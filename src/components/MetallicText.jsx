@@ -1,29 +1,25 @@
 /**
  * MetallicText.jsx
- * SVG-based metallic shimmer text with GSAP animation.
- * Inspired by LOTR silver title typography and Decemberists "Hazards of Love."
+ * Silver metallic typography — meant to feel like an engraved silver object
+ * resting under moonlit water. Not a button. Not a UI element.
  */
 
 import { useEffect, useRef, useState } from 'react'
 import './MetallicText.css'
 
-export default function MetallicText({ children, onClick, className = '', href }) {
-  const textRef = useRef(null)
+export default function MetallicText({ children, onClick, className = '' }) {
   const shimmerRef = useRef(null)
   const [hovered, setHovered] = useState(false)
 
   useEffect(() => {
-    // Animate shimmer sweep continuously
     const el = shimmerRef.current
     if (!el) return
-    let start = null
-    let raf
+    let raf, start = null
 
     const animate = (ts) => {
       if (!start) start = ts
       const elapsed = (ts - start) / 1000
-      // Shimmer position: sweep across -20% to 120% of width every ~4s
-      const pos = ((elapsed % 4) / 4) * 140 - 20
+      const pos = ((elapsed % 7) / 7) * 160 - 30
       el.style.setProperty('--shimmer-x', `${pos}%`)
       raf = requestAnimationFrame(animate)
     }
@@ -31,22 +27,17 @@ export default function MetallicText({ children, onClick, className = '', href }
     return () => cancelAnimationFrame(raf)
   }, [])
 
-  const handleClick = (e) => {
-    if (onClick) onClick(e)
-  }
-
   return (
     <span
-      ref={textRef}
       className={`metallic-text ${hovered ? 'metallic-hovered' : ''} ${className}`}
-      onClick={handleClick}
+      onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onTouchStart={() => setHovered(true)}
-      onTouchEnd={() => { setTimeout(() => setHovered(false), 300) }}
-      role="button"
+      onTouchEnd={() => setTimeout(() => setHovered(false), 400)}
+      role="link"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleClick(e) }}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClick?.(e) }}
       aria-label={typeof children === 'string' ? children : undefined}
     >
       <span className="metallic-text__inner">{children}</span>

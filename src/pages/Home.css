@@ -1,60 +1,27 @@
-/* ============================
-   Home Page — Cinematic Lake Scene
-   ============================ */
+/*
+  Home — calm night lake.
+  Sky occupies top ~27%. Water occupies bottom ~73%.
+  Text sits in the lower part of the sky, just above the waterline.
+*/
 
 .home-page {
   background: #000308;
-  cursor: crosshair;
 }
 
-/* Thin mist layer at the horizon seam */
-.home-mist {
-  position: absolute;
-  left: 0; right: 0;
-  /* sits at the horizon — shader puts it at 40% */
-  top: 36%;
-  height: 12%;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(4, 18, 55, 0.18) 40%,
-    rgba(6, 24, 70, 0.22) 55%,
-    rgba(4, 18, 55, 0.10) 75%,
-    transparent 100%
-  );
-  z-index: 1;
-}
-
-/* Edge vignette — does NOT cover the water center (the shader handles that) */
-.home-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 110% 110% at 50% 50%,
-    transparent 30%,
-    rgba(0, 2, 10, 0.35) 68%,
-    rgba(0, 2, 10, 0.75) 100%
-  );
-  z-index: 2;
-}
-
-/* Content: sits in the sky portion (top ~38%) */
+/* Content: positioned near the horizon */
 .home-content {
   position: absolute;
-  /* top of sky down to just above the horizon */
-  top: 0;
   left: 0;
   right: 0;
-  /* Leave the bottom 60% fully clear for the lake */
-  height: 42%;
+  /* The shader horizon is at 73% from bottom = 27% from top.
+     Position content so the text sits just above the waterline. */
+  bottom: 73%;
   z-index: 10;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   align-items: flex-start;
-  padding: 0 8vw 3vh;
+  justify-content: flex-end;
+  padding: 0 7vw 1.8vh;
   pointer-events: none;
 }
 
@@ -62,97 +29,92 @@
 .home-subtitle {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 2.5vh;
+  gap: 8px;
+  margin-bottom: 2vh;
   pointer-events: none;
 }
 
 .home-subtitle__text {
   font-family: 'Cinzel', serif;
-  font-size: clamp(8px, 1.0vw, 13px);
-  letter-spacing: 0.32em;
-  color: rgba(160, 165, 200, 0.50);
+  font-size: clamp(7px, 0.85vw, 11px);
+  letter-spacing: 0.30em;
+  color: rgba(130, 135, 170, 0.40);
   text-transform: uppercase;
   font-weight: 400;
 }
 
-.home-subtitle__divider {
-  color: rgba(200, 168, 64, 0.35);
-  font-size: 9px;
+.home-subtitle__dot {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(130, 135, 170, 0.30);
+  flex-shrink: 0;
 }
 
-/* Navigation: the two clickable metallic words */
+/* Navigation */
 .home-nav {
   display: flex;
   flex-direction: column;
-  gap: clamp(10px, 2vh, 24px);
+  gap: clamp(8px, 1.5vh, 20px);
   pointer-events: all;
 }
 
 .home-nav__item {
-  font-size: clamp(34px, 6.5vw, 90px) !important;
-  line-height: 1 !important;
+  font-size: clamp(32px, 5.5vw, 78px) !important;
+  line-height: 1.05 !important;
 }
-
-/*
-  The nav text sits near the horizon so its reflection appears
-  in the lake below — purely a visual implication, not a DOM trick.
-*/
 
 /* Interaction hint */
 .home-hint {
   position: absolute;
-  bottom: 32px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
-  animation: hint-pulse 3.0s ease-in-out infinite;
+  animation: hint-fade 3.5s ease-in-out infinite;
   pointer-events: none;
 }
 
 .home-hint__text {
   font-family: 'Cinzel', serif;
-  font-size: 10px;
-  letter-spacing: 0.38em;
-  color: rgba(140, 145, 185, 0.38);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  color: rgba(120, 125, 160, 0.30);
   text-transform: lowercase;
 }
 
-@keyframes hint-pulse {
-  0%, 100% { opacity: 0.25; transform: translateX(-50%) translateY(0); }
-  50%       { opacity: 0.75; transform: translateX(-50%) translateY(-5px); }
+@keyframes hint-fade {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.6; }
 }
 
 /* ── Mobile ── */
 @media (max-width: 700px) {
   .home-content {
-    /* On portrait mobile the lake is shorter; push nav down a bit */
-    height: 48%;
-    padding: 0 6vw 2.5vh;
-    justify-content: flex-end;
+    padding: 0 5vw 1.5vh;
+    bottom: 68%;
   }
   .home-subtitle {
     flex-direction: column;
     align-items: flex-start;
-    gap: 3px;
-    margin-bottom: 2vh;
+    gap: 2px;
+    margin-bottom: 1.5vh;
   }
-  .home-subtitle__divider { display: none; }
-  .home-subtitle__text    { font-size: 8px; }
-  .home-nav               { gap: 10px; }
-  .home-nav__item         { font-size: clamp(30px, 11.5vw, 58px) !important; }
+  .home-subtitle__dot { display: none; }
+  .home-subtitle__text { font-size: 7px; }
+  .home-nav { gap: 8px; }
+  .home-nav__item { font-size: clamp(28px, 10vw, 52px) !important; }
 }
 
 @media (max-width: 400px) {
-  .home-nav__item { font-size: clamp(26px, 13vw, 48px) !important; }
+  .home-nav__item { font-size: clamp(24px, 12vw, 44px) !important; }
 }
 
-/* Landscape phone: less height available, compress */
 @media (max-height: 500px) and (orientation: landscape) {
   .home-content {
-    height: 52%;
-    padding: 0 5vw 1.5vh;
+    bottom: 65%;
+    padding: 0 4vw 1vh;
   }
   .home-subtitle { display: none; }
-  .home-nav__item { font-size: clamp(24px, 5.5vw, 48px) !important; }
+  .home-nav__item { font-size: clamp(22px, 5vw, 42px) !important; }
 }

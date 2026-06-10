@@ -1,0 +1,10 @@
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background: white;
+  /* Bloom/blur effect */
+  backdrop-filter: blur(0px);
+}

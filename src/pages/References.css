@@ -1,0 +1,354 @@
+/* ============================
+   References Page — Dark Wooden Room
+   ============================ */
+
+.references-page {
+  background: #0c0806;
+  overflow: hidden;
+}
+
+/* Dark wooden room walls */
+.references-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Wall panels shadow lines */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 32%,
+      rgba(0,0,0,0.35) 32.3%,
+      rgba(0,0,0,0.35) 32.7%,
+      transparent 33%,
+      transparent 66%,
+      rgba(0,0,0,0.35) 66.3%,
+      rgba(0,0,0,0.35) 66.7%,
+      transparent 67%
+    ),
+    /* Wood grain */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 80px,
+      rgba(20, 10, 4, 0.3) 80px,
+      rgba(20, 10, 4, 0.3) 82px
+    ),
+    /* Room base color — dark warm brown */
+    linear-gradient(
+      180deg,
+      #0d0906 0%,
+      #120b07 30%,
+      #160d08 70%,
+      #0c0806 100%
+    );
+  pointer-events: none;
+  /* REPLACE with real image: background: url('/images/dark-room.jpg') center/cover no-repeat; */
+}
+
+/* Floor */
+.references-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background:
+    repeating-linear-gradient(
+      88deg,
+      #100907 0px,
+      #150b08 20px,
+      #0f0806 20px,
+      #140a07 40px
+    );
+  border-top: 1px solid rgba(80, 50, 20, 0.4);
+  pointer-events: none;
+}
+
+/* Vignette */
+.references-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 90% 90% at 50% 50%,
+      transparent 20%,
+      rgba(0,0,0,0.55) 75%,
+      rgba(0,0,0,0.88) 100%
+    ),
+    /* Ceiling shadow */
+    linear-gradient(to bottom,
+      rgba(0,0,0,0.65) 0%,
+      rgba(0,0,0,0.15) 18%,
+      transparent 35%
+    );
+}
+
+/* String controls at top */
+.references-controls {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.string-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.puppet-string {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom,
+    rgba(200, 160, 80, 0.6),
+    rgba(180, 140, 60, 0.3)
+  );
+}
+
+.puppet-btn {
+  background: linear-gradient(135deg, #2a1a08, #1a0e04);
+  border: 1px solid rgba(180, 120, 40, 0.4);
+  color: rgba(200, 160, 80, 0.85);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 12px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,200,100,0.1);
+  min-width: 60px;
+  transform-origin: top center;
+}
+
+.puppet-btn:hover {
+  border-color: rgba(220, 160, 60, 0.7);
+  color: rgba(240, 200, 100, 1);
+  background: linear-gradient(135deg, #3a2210, #261408);
+  box-shadow: 0 4px 20px rgba(180,100,20,0.4), inset 0 1px 0 rgba(255,200,100,0.15);
+}
+
+.puppet-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.puppet-btn__icon { font-size: 16px; line-height: 1; }
+.puppet-btn__label { text-transform: uppercase; }
+
+/* Page title */
+.references-title {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+.references-title__text {
+  display: block;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-size: clamp(20px, 3.5vw, 36px);
+  letter-spacing: 0.2em;
+  color: rgba(200, 160, 80, 0.75);
+  text-shadow: 0 0 30px rgba(200, 140, 30, 0.4);
+}
+
+.references-title__sub {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(160, 120, 50, 0.5);
+  margin-top: 6px;
+}
+
+/* ---- Doors ---- */
+.doors-container {
+  position: absolute;
+  bottom: 22%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(16px, 4vw, 60px);
+  z-index: 10;
+  padding: 0 24px;
+}
+
+.door-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 900px;
+}
+
+.door-light-spill {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.door-frame {
+  width: clamp(100px, 14vw, 160px);
+  height: clamp(180px, 26vw, 300px);
+  background:
+    linear-gradient(180deg,
+      #1c1008 0%,
+      #221408 50%,
+      #1a0e06 100%
+    );
+  border: 2px solid rgba(100, 65, 25, 0.6);
+  border-bottom: none;
+  box-shadow:
+    inset 2px 0 6px rgba(0,0,0,0.5),
+    inset -2px 0 6px rgba(0,0,0,0.5),
+    inset 0 4px 8px rgba(0,0,0,0.4),
+    4px 0 20px rgba(0,0,0,0.6),
+    -4px 0 20px rgba(0,0,0,0.6);
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+.door-frame:hover .door-panel {
+  filter: brightness(1.15);
+}
+
+/* Door panel (the swinging part) */
+.door-panel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #2c1a0a 0%,
+    #3a2210 20%,
+    #2a1808 40%,
+    #381f0e 60%,
+    #2c1a0a 100%
+  );
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  /* Wood grain on door */
+  background-image:
+    repeating-linear-gradient(
+      178deg,
+      transparent 0px,
+      transparent 14px,
+      rgba(0,0,0,0.18) 14px,
+      rgba(0,0,0,0.18) 15px
+    ),
+    linear-gradient(135deg, #2c1a0a, #3a2210, #2a1808);
+}
+
+/* Door window */
+.door-window {
+  position: absolute;
+  top: 12%;
+  left: 15%;
+  right: 15%;
+  height: 25%;
+  border: 2px solid rgba(100, 65, 25, 0.7);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.8),
+    0 0 12px rgba(0,0,0,0.4);
+}
+
+/* Door panel decorations */
+.door-panel-deco {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  border: 1px solid rgba(100, 65, 25, 0.45);
+}
+.door-panel-deco.upper {
+  top: 42%;
+  height: 20%;
+  border-radius: 1px;
+}
+.door-panel-deco.lower {
+  top: 67%;
+  height: 18%;
+  border-radius: 1px;
+}
+
+/* Door knob */
+.door-knob {
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    #d4a840 0%, #a07820 50%, #604010 100%
+  );
+  box-shadow: 0 1px 3px rgba(0,0,0,0.7), 0 0 6px rgba(180, 130, 30, 0.3);
+}
+
+/* Door label */
+.door-label {
+  margin-top: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.door-label__main {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(9px, 1.1vw, 13px);
+  letter-spacing: 0.18em;
+  color: rgba(180, 140, 60, 0.75);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.door-label__sub {
+  display: block;
+  font-family: 'IM Fell English', serif;
+  font-size: clamp(8px, 0.9vw, 11px);
+  color: rgba(140, 100, 40, 0.5);
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .doors-container {
+    gap: 10px;
+    bottom: 20%;
+    padding: 0 10px;
+  }
+  .references-controls {
+    gap: 28px;
+  }
+  .puppet-string { height: 40px; }
+  .references-title { top: 70px; }
+  .door-label__main { font-size: 8px; letter-spacing: 0.1em; }
+  .door-label__sub { display: none; }
+}
+
+@media (max-width: 380px) {
+  .doors-container { gap: 6px; }
+}

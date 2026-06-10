@@ -1,0 +1,130 @@
+/* ============================
+   MetallicText — silver/chrome cinematic typography
+   ============================ */
+
+.metallic-text {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  letter-spacing: 0.18em;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  overflow: hidden;
+  /* Clip shimmer inside text bounds */
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: text-shadow 0.4s ease, filter 0.4s ease;
+}
+
+.metallic-text__inner {
+  display: inline-block;
+  /* Metallic gradient: dark silver -> bright highlight -> silver -> dark */
+  background: linear-gradient(
+    135deg,
+    #4a4a58 0%,
+    #8c8ca8 12%,
+    #c8c8e0 22%,
+    #e8e8f8 28%,
+    #ffffff 33%,
+    #d8d8f0 38%,
+    #a0a0c0 48%,
+    #787890 58%,
+    #9898b8 65%,
+    #d0d0e8 72%,
+    #f0f0ff 78%,
+    #b8b8d0 86%,
+    #606078 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* Bevel: drop-shadow for depth */
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8))
+          drop-shadow(0 -1px 1px rgba(255,255,255,0.15))
+          drop-shadow(0 0 20px rgba(180,180,220,0.15));
+  transition: filter 0.4s ease;
+}
+
+/* Shimmer sweep */
+.metallic-text__shimmer {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 35%;
+  height: 120%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%,
+    transparent 100%
+  );
+  transform: translateX(calc(var(--shimmer-x, -20%) - 0%)) skewX(-15deg);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  /* mask to text shape */
+  -webkit-mask-image: inherit;
+  mask-image: inherit;
+}
+
+/* Hover state */
+.metallic-text.metallic-hovered .metallic-text__inner {
+  background: linear-gradient(
+    135deg,
+    #6a6a80 0%,
+    #a8a8c8 10%,
+    #e0e0f8 20%,
+    #ffffff 28%,
+    #f8f8ff 33%,
+    #e8e8ff 38%,
+    #c0c0e0 48%,
+    #9898c0 58%,
+    #b8b8e0 65%,
+    #f0f0ff 72%,
+    #ffffff 78%,
+    #d0d0f0 86%,
+    #808098 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8))
+          drop-shadow(0 -1px 1px rgba(255,255,255,0.25))
+          drop-shadow(0 0 30px rgba(200,200,255,0.45))
+          drop-shadow(0 0 60px rgba(160,160,220,0.2));
+}
+
+.metallic-text.metallic-hovered .metallic-text__shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    transparent 20%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 80%,
+    transparent 100%
+  );
+}
+
+/* Active/click flash */
+.metallic-text:active .metallic-text__inner {
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.9))
+          drop-shadow(0 0 30px rgba(200,220,255,0.8))
+          drop-shadow(0 0 80px rgba(180,200,255,0.6));
+}
+
+/* Underwater refraction distortion */
+.metallic-text::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  border-radius: 2px;
+}

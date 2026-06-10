@@ -1,44 +1,47 @@
 /*
-  Home — calm night lake.
-  Sky occupies top ~27%. Water occupies bottom ~73%.
-  Text sits in the lower part of the sky, just above the waterline.
+  Home — living version of the starry lake reference image.
+
+  Horizon at 55% from bottom (45% from top).
+  Text sits just above the waterline so its
+  implied reflection floats in the lake below.
 */
 
 .home-page {
-  background: #000308;
+  background: #00030e;
 }
 
-/* Content: positioned near the horizon */
+/*
+  Content block: anchored to the horizon.
+  bottom: 55% places the bottom of this block exactly at the waterline.
+  Text grows upward from the horizon.
+*/
 .home-content {
   position: absolute;
   left: 0;
   right: 0;
-  /* The shader horizon is at 73% from bottom = 27% from top.
-     Position content so the text sits just above the waterline. */
-  bottom: 73%;
+  bottom: 55%;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 0 7vw 1.8vh;
+  padding: 0 7vw 2.2vh;
   pointer-events: none;
 }
 
-/* Subtitle */
 .home-subtitle {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 2vh;
+  margin-bottom: 1.8vh;
   pointer-events: none;
 }
 
 .home-subtitle__text {
   font-family: 'Cinzel', serif;
-  font-size: clamp(7px, 0.85vw, 11px);
-  letter-spacing: 0.30em;
-  color: rgba(130, 135, 170, 0.40);
+  font-size: clamp(7px, 0.8vw, 11px);
+  letter-spacing: 0.28em;
+  color: rgba(120, 130, 175, 0.38);
   text-transform: uppercase;
   font-weight: 400;
 }
@@ -47,31 +50,30 @@
   width: 2px;
   height: 2px;
   border-radius: 50%;
-  background: rgba(130, 135, 170, 0.30);
+  background: rgba(120, 130, 175, 0.25);
   flex-shrink: 0;
 }
 
-/* Navigation */
 .home-nav {
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.5vh, 20px);
+  gap: clamp(6px, 1.2vh, 18px);
   pointer-events: all;
 }
 
 .home-nav__item {
-  font-size: clamp(32px, 5.5vw, 78px) !important;
+  font-size: clamp(30px, 5.2vw, 74px) !important;
   line-height: 1.05 !important;
 }
 
-/* Interaction hint */
+/* Tap hint — barely visible, low in the water */
 .home-hint {
   position: absolute;
-  bottom: 28px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
-  animation: hint-fade 3.5s ease-in-out infinite;
+  animation: hint-breathe 4s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -79,42 +81,33 @@
   font-family: 'Cinzel', serif;
   font-size: 9px;
   letter-spacing: 0.35em;
-  color: rgba(120, 125, 160, 0.30);
+  color: rgba(100, 115, 165, 0.28);
   text-transform: lowercase;
 }
 
-@keyframes hint-fade {
-  0%, 100% { opacity: 0.2; }
-  50%      { opacity: 0.6; }
+@keyframes hint-breathe {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.55; }
 }
 
-/* ── Mobile ── */
+/* ── Responsive ── */
 @media (max-width: 700px) {
   .home-content {
-    padding: 0 5vw 1.5vh;
-    bottom: 68%;
+    bottom: 52%;
+    padding: 0 5vw 2vh;
   }
-  .home-subtitle {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    margin-bottom: 1.5vh;
-  }
+  .home-subtitle { gap: 4px; margin-bottom: 1.4vh; }
   .home-subtitle__dot { display: none; }
   .home-subtitle__text { font-size: 7px; }
-  .home-nav { gap: 8px; }
-  .home-nav__item { font-size: clamp(28px, 10vw, 52px) !important; }
+  .home-nav__item { font-size: clamp(26px, 9.5vw, 50px) !important; }
 }
 
 @media (max-width: 400px) {
-  .home-nav__item { font-size: clamp(24px, 12vw, 44px) !important; }
+  .home-nav__item { font-size: clamp(22px, 11vw, 42px) !important; }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-  .home-content {
-    bottom: 65%;
-    padding: 0 4vw 1vh;
-  }
+  .home-content { bottom: 50%; padding: 0 4vw 1vh; }
   .home-subtitle { display: none; }
-  .home-nav__item { font-size: clamp(22px, 5vw, 42px) !important; }
+  .home-nav__item { font-size: clamp(20px, 4.5vw, 38px) !important; }
 }
